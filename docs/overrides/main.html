@@ -28,3 +28,15 @@ page_specific_title = page.title | striptags %} {% endif %}
   }} {%- else -%} {{ config.site_name }} {%- endif -%}
 </title>
 {% endblock %}
+
+{# extend the footer/social block #}
+{% block footer %}
+  {{ super() }}
+  <div id="yolo-switcher" style="margin-top: 0.5rem; text-align: center;">
+    <label for="yolo-select" style="margin-right: 0.25rem;">Model:</label>
+    <select id="yolo-select">
+      <option value="yolo11">YOLO11</option>
+      <option value="yolov8">YOLOv8</option>
+    </select>
+  </div>
+{% endblock %}

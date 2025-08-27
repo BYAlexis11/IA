@@ -58,7 +58,7 @@ Ultralytics YOLO models return either a Python list of `Results` objects, or a m
         from ultralytics import YOLO
 
         # Load a model
-        model = YOLO("yolo11n.pt")  # pretrained YOLO11n model
+        model = YOLO(f"<span class='model-example' data-yolo11='yolo11n.pt' data-yolov8='yolov8n.pt'>yolo11n.pt</span>")  # pretrained YOLO11n model
 
         # Run batched inference on a list of images
         results = model(["image1.jpg", "image2.jpg"])  # return a list of Results objects

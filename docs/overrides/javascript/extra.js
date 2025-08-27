@@ -217,3 +217,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 200);
   }
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+  const select = document.getElementById("yolo-select");
+  if (!select) return; // safety
+
+  const savedChoice = localStorage.getItem("yolo-version") || "yolo11";
+
+  // Apply saved choice
+  select.value = savedChoice;
+  updateExamples(savedChoice);
+
+  // Listen for user changes
+  select.addEventListener("change", function () {
+    const choice = this.value;
+    localStorage.setItem("yolo-version", choice);
+    updateExamples(choice);
+  });
+
+  function updateExamples(choice) {
+    document.querySelectorAll(".model-example").forEach(el => {
+      if (el.dataset[choice]) {
+        el.textContent = el.dataset[choice];
+      }
+    });
+  }
+});
+
